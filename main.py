@@ -34,19 +34,19 @@ WINDOW = 75              # recent-flow window, slots
 MIN_RECENT = 5
 MIN_BUY_SOL = 0.7
 MIN_UNIQ_BUYERS = 4
-MOM_MIN = 0.40           # strong early rise; weaker momentum lost money
+MOM_MIN = 0.32           # strong early rise; weaker momentum lost money
 MOM_MAX = 2.0
 MAX_PULLBACK = 0.18
 MAX_SIZE_SOL = 0.15
 SIZE_BPS_OF_REAL = 90    # 0.9% of real reserves (cap is 1%)
 
 # --- exits ---
-TAKE_PROFIT = 0.50
-STOP_LOSS = 0.18
-TRAIL_ARM = 0.25
-TRAIL = 0.18
-MAX_HOLD = 600
-STALL_AFTER = 150
+TAKE_PROFIT = 0.35
+STOP_LOSS = 0.14
+TRAIL_ARM = 0.20
+TRAIL = 0.15
+MAX_HOLD = 450
+STALL_AFTER = 110
 STALL_RET = 0.05
 FLOW_EXIT_SOL = 0.6
 FINAL_WINDOW_SEC = 6 * 3600
