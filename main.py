@@ -52,7 +52,7 @@ FLOW_EXIT_SOL = 0.6
 FINAL_WINDOW_SEC = 6 * 3600
 
 MAX_POSITIONS = 5
-TARGET_TRIPS = 22        # guardrail needs 20 distinct round trips
+TARGET_TRIPS = 20        # guardrail needs 20 distinct round trips
 
 
 class Coin:
@@ -170,13 +170,13 @@ class Bot:
         if self.first_ts is None or self.last_ts is None:
             return 0
         elapsed = self.last_ts - self.first_ts
-        if elapsed < 5400:            # first 1.5h: stay strict
+        if elapsed < 7200:            # first 2h: stay strict
             return 0
         have = len(self.done_mints) + len(self.positions)
-        projected = have * FINAL_WINDOW_SEC / max(elapsed, 1)
+        projected = have * FINAL_WINDOW_SEC / max(min(elapsed, FINAL_WINDOW_SEC), 1)
         if projected >= TARGET_TRIPS:
             return 0
-        if elapsed > FINAL_WINDOW_SEC * 0.75 and have < TARGET_TRIPS:
+        if elapsed > FINAL_WINDOW_SEC * 0.85 and have < TARGET_TRIPS:
             return 3
         if projected < TARGET_TRIPS * 0.55:
             return 2
@@ -184,11 +184,11 @@ class Bot:
 
     def entry_candidates(self, slot, touched):
         level = self.relaxation()
-        mom_min = (MOM_MIN, 0.18, 0.08, 0.0)[level]
-        real_max = (REAL_MAX, 10.0, 16.0, 40.0)[level]
-        age_max = (AGE_MAX, 900, 1800, 7200)[level]
-        max_sells = (0, 0, 1, 3)[level]
-        min_buy = (MIN_BUY_SOL, 0.7, 0.5, 0.3)[level]
+        mom_min = (MOM_MIN, 0.20, 0.12, 0.05)[level]
+        real_max = (REAL_MAX, 10.0, 12.0, 20.0)[level]
+        age_max = (AGE_MAX, 900, 1500, 3600)[level]
+        max_sells = (0, 0, 1, 2)[level]
+        min_buy = (MIN_BUY_SOL, 0.6, 0.5, 0.4)[level]
         out = []
         for mint in touched:
             if mint in self.positions or mint in self.pending:
